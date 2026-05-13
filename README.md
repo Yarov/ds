@@ -67,7 +67,25 @@ export const business = {
 
 ## Deploy
 
-Recomendado: **Vercel** (drag & drop o `vercel deploy`). Funciona out-of-the-box con Next.js 15.
+### Coolify (Nixpacks)
+
+El proyecto incluye `nixpacks.toml` — Coolify lo detecta automáticamente.
+
+1. En Coolify → **+ New** → **Application** → **Public Repository** o **GitHub App**
+2. Source: `git@github.com:Yarov/ds.git` · Branch: `main`
+3. **Build pack**: `Nixpacks` (detectado automáticamente)
+4. **Port**: `3000` (el `nixpacks.toml` pasa `$PORT` a Next)
+5. Sin variables de entorno requeridas.
+
+Nixpacks hace todo: instala Node 22, corre `npm ci`, `npm run build` y arranca con `npm run start -- -p $PORT`.
+
+### Vercel (alternativa)
+
+```bash
+vercel deploy
+```
+
+### Local
 
 ```bash
 npm run build

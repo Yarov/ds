@@ -1,0 +1,16 @@
+[variables]
+NODE_ENV = "production"
+
+[phases.setup]
+# Next 15 + React 19 + Tailwind 4 corren bien en Node 22.
+nixPkgs = ["nodejs_22"]
+
+[phases.install]
+cmds = ["npm ci"]
+
+[phases.build]
+cmds = ["npm run build"]
+
+[start]
+# Coolify/Nixpacks provee PORT; Next escucha ahí.
+cmd = "npm run start -- -p $PORT"
