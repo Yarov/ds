@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream-50: #fefcfa;
+  --color-cream-100: #fbf6f0;
+  --color-cream-200: #f5ecdf;
+  --color-cream-300: #ead9c3;
+
+  /* Rosa pétalo: pálido, casi blanco — alineado al brand */
+  --color-rose-50: #fdf5f6;
+  --color-rose-100: #fce4e7;
+  --color-rose-200: #f9d0d6;
+  --color-rose-300: #f3b6bf;
+  --color-rose-400: #e89aa4;
+  --color-rose-500: #d97c89;
+  --color-rose-600: #b95f6b;
+  --color-rose-700: #8f4751;
+
+  /* Dorado mate/oliva — color real del logo */
+  --color-gold-200: #d9c89a;
+  --color-gold-300: #c4ad77;
+  --color-gold-400: #a88b3a;
+  --color-gold-500: #8c7232;
+  --color-gold-600: #6e5826;
+  --color-gold-700: #4f3f1a;
+
+  --color-ink-700: #3d2c20;
+  --color-ink-800: #241a13;
+  --color-ink-900: #14100c;
+
+  --font-display: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-caps: "Cinzel", "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-soft: 0 20px 50px -20px rgba(61, 44, 32, 0.18);
+  --shadow-gold: 0 20px 40px -15px rgba(168, 139, 58, 0.35);
+  --shadow-rose: 0 20px 50px -20px rgba(217, 124, 137, 0.25);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-cream-50);
+    color: var(--color-ink-800);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--color-ink-900);
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold-500 px-8 py-3.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-cream-50 transition-all hover:bg-gold-600 hover:shadow-[var(--shadow-gold)] focus:outline-none focus:ring-2 focus:ring-gold-300 focus:ring-offset-2;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-gold-400/60 bg-transparent px-8 py-3.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-600 transition-all hover:bg-gold-400 hover:text-cream-50;
+  }
+
+  .btn-whatsapp {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-8 py-3.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-white transition-all hover:bg-[#1ebe5a] hover:shadow-lg;
+  }
+
+  .eyebrow {
+    @apply font-[var(--font-caps)] text-[11px] font-medium uppercase tracking-[0.4em] text-gold-500;
+  }
+
+  .smallcaps {
+    font-family: var(--font-caps);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+  }
+
+  .section-title {
+    @apply font-display text-4xl font-light leading-[1.05] text-ink-900 sm:text-5xl;
+  }
+
+  .container-fluid {
+    @apply mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-12;
+  }
+
+  .hairline {
+    @apply h-px w-16 bg-gold-400/60;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .gradient-rose-soft {
+    background: linear-gradient(180deg, var(--color-rose-50) 0%, var(--color-cream-50) 70%);
+  }
+
+  .gradient-gold-text {
+    background: linear-gradient(135deg, var(--color-gold-400) 0%, var(--color-gold-600) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .petal-float {
+    animation: petal-float 8s ease-in-out infinite;
+  }
+
+  @keyframes petal-float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-12px) rotate(6deg); }
+  }
+}
